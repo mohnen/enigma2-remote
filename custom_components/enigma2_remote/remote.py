@@ -30,7 +30,11 @@ class Enigma2Remote(RemoteEntity):
 
         self._attr_name      = f"Enigma2 Remote ({self._device.host})"
         self._attr_unique_id = f"enigma2_remote_{self._device.host}_{self._device.port}"
-        self._attr_is_on     = True
+
+    async def async_update(self) -> None:
+        """Poll /api/powerstate so is_on reflects the real standby state."""
+        self._attr_is_on = await self._device.async_power_state()
+        self._attr_available = self._attr_is_on is not None
 
     @property
     def device_info(self):

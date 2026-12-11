@@ -217,6 +217,26 @@ class Enigma2Device:
             await self._send_key(KEY_CODES[cmd], long_press=(hold_secs > 0))
         return True
 
+    async def async_power_state(self) -> bool | None:
+        """True when on, False in standby, None when unreachable."""
+        url = f"{self._base_url}/api/powerstate"
+        try:
+            async with async_timeout.timeout(10):
+                async with self._session.get(
+                    url, auth=self._auth, ssl=self._ssl_param
+                ) as response:
+                    if response.status != 200:
+                        _LOGGER.debug(
+                            "power state poll: HTTP %s", response.status
+                        )
+                        return None
+                    data = await response.json(content_type=None)
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.debug("power state poll on %s failed: %s", self.host, err)
+            return None
+        instandby = data.get("instandby")
+        return None if instandby is None else not instandby
+
     # ── Internal helpers ──────────────────────────────────────────────────────
 
     async def _send_mute(self) -> None:
