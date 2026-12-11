@@ -8,6 +8,14 @@
 
 # Enigma2 Remote Control Integration for Home Assistant
 
+> **Fork note** (`mohnen/enigma2-remote`): adds a **button platform** — one `button.*`
+> entity per remote key, named with Harmony/Melodious-style command names
+> ("Direction Up", "Volume Up", "Guide", "Skip Forward", "Power On", …) so
+> remotes that map commands from entity friendly names can auto-assign hard keys.
+> `remote.send_command` also accepts these friendly names (case/separator
+> insensitive), e.g. `command: "Channel Up"`. Everything else is identical to
+> upstream.
+
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![GitHub Release](https://img.shields.io/github/release/gomble/enigma2-remote.svg)](https://github.com/gomble/enigma2-remote/releases)
 [![License](https://img.shields.io/github/license/gomble/enigma2-remote.svg)](LICENSE)
