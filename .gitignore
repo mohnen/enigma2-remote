@@ -40,3 +40,6 @@ htmlcov/
 venv/
 env/
 ENV/
+
+# Local deployment helper (mohnen.net-specific)
+deploy.ps1
