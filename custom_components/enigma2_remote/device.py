@@ -117,6 +117,25 @@ EXTRA_COMMANDS = {
     "POWER_OFF": ("POWER_STATE_5", "Power Off"),
 }
 
+# Keys that get a button entity: the hard keys a physical remote needs.
+# Everything else in KEY_CODES (digits, letters, typing panel, F-keys and
+# rarely used functions) stays usable via remote.send_command. The set is
+# capped so remote + buttons fit Melodious's 32-entity-per-device limit,
+# and every friendly name starts with a letter (the hub refuses names that
+# don't match ^[%w][%w _%.%+%-]*$ — "." or "-" get the whole set 422'd).
+BUTTON_KEYS = (
+    "KEY_POWER", "KEY_MUTE", "KEY_VOLUMEUP", "KEY_VOLUMEDOWN",
+    "KEY_UP", "KEY_DOWN", "KEY_LEFT", "KEY_RIGHT", "KEY_OK",
+    "KEY_BACK", "KEY_EXIT", "KEY_MENU", "KEY_HOME", "KEY_SETUP",
+    "KEY_RED", "KEY_GREEN", "KEY_YELLOW", "KEY_BLUE",
+    "KEY_CHANNELUP", "KEY_CHANNELDOWN",
+    "KEY_INFO", "KEY_EPG",
+    "KEY_PLAY", "KEY_PAUSE", "KEY_STOP", "KEY_RECORD",
+    "KEY_REWIND", "KEY_FASTFORWARD",
+    "KEY_PREVIOUS", "KEY_NEXT",
+    "KEY_PVR",
+)
+
 # Normalized alias lookup: "direction up" / "DirectionUp" / "DIRECTION_UP"
 # all resolve to KEY_UP, etc.
 _ALIASES = {}

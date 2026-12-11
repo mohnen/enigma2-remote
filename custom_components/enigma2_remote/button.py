@@ -10,8 +10,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import Enigma2RemoteConfigEntry
-from .const import DOMAIN, KEY_CODES
-from .device import EXTRA_COMMANDS, FRIENDLY_NAMES, Enigma2Device
+from .const import DOMAIN
+from .device import BUTTON_KEYS, FRIENDLY_NAMES, Enigma2Device
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -23,15 +23,10 @@ async def async_setup_entry(
 ) -> None:
     """Set up one button entity per key command."""
     device = entry.runtime_data
-    entities = [
+    async_add_entities(
         Enigma2KeyButton(entry, device, key, key, FRIENDLY_NAMES.get(key))
-        for key in KEY_CODES
-    ]
-    entities += [
-        Enigma2KeyButton(entry, device, name, command, friendly)
-        for name, (command, friendly) in EXTRA_COMMANDS.items()
-    ]
-    async_add_entities(entities)
+        for key in BUTTON_KEYS
+    )
 
 
 class Enigma2KeyButton(ButtonEntity):
